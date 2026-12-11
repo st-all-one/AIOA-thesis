@@ -1,0 +1,13 @@
+[package]
+name = "faturamento"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "faturamento"
+path = "src/main.rs"
+
+[dependencies]

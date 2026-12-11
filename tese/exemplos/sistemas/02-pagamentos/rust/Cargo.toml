@@ -1,0 +1,10 @@
+[package]
+name = "pagamentos"
+version = "1.0.0"
+edition = "2024"
+
+[[bin]]
+name = "pagamentos"
+path = "src/bin/main.rs"
+
+[dependencies]

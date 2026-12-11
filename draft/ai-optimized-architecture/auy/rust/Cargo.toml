@@ -1,0 +1,14 @@
+[package]
+name = "repo"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "repo"
+path = "src/bin/repo.rs"
+
+[dependencies]
+
+[profile.dev]
+opt-level = 0

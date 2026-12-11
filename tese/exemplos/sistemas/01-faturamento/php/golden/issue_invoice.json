@@ -1,0 +1,54 @@
+{
+  "operation": "issue_invoice",
+  "invoice": {
+    "id": "INV-0001",
+    "lines": [
+        {
+        "sku": "A",
+        "qty": 2,
+        "unitMinor": 10000
+      },
+        {
+        "sku": "B",
+        "qty": 1,
+        "unitMinor": 5000
+      }
+      ],
+    "subtotalMinor": 25000,
+    "discountPercent": 0,
+    "totalMinor": 25000,
+    "status": "issued"
+  },
+  "event": {
+    "name": "InvoiceIssued",
+    "schema": "event/1",
+    "listeners": [
+        "payments.record_received"
+      ],
+    "order": 1
+  },
+  "projections": {
+    "semantic": {
+      "id": "billing.invoice",
+      "name": "Nota fiscal INV-0001",
+      "nature": "money",
+      "value": "R$ 250,00",
+      "lang": "pt-BR",
+      "status": "saved",
+      "alternative": "duas linhas; total 250 reais"
+    },
+    "json": {
+      "id": "billing.invoice",
+      "sku": [
+        "A",
+        "B"
+      ],
+      "totalMinor": 25000,
+      "status": "saved"
+    },
+    "summary": "Nota fiscal INV-0001 — R$ 250,00 — salva.",
+    "trace": [
+        "issue_invoice"
+      ]
+  }
+}

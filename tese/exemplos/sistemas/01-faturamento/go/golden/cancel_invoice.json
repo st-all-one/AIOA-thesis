@@ -1,0 +1,54 @@
+{
+  "operation": "cancel_invoice",
+  "invoice": {
+    "id": "INV-0001",
+    "lines": [
+        {
+        "sku": "A",
+        "qty": 2,
+        "unitMinor": 10000
+      },
+        {
+        "sku": "B",
+        "qty": 1,
+        "unitMinor": 5000
+      }
+      ],
+    "subtotalMinor": 25000,
+    "discountPercent": 10,
+    "totalMinor": 22500,
+    "status": "cancelled"
+  },
+  "event": {
+    "name": "InvoiceCancelled",
+    "schema": "event/1",
+    "listeners": [],
+    "order": 2
+  },
+  "projections": {
+    "semantic": {
+      "id": "billing.invoice",
+      "name": "Nota fiscal INV-0001",
+      "nature": "money",
+      "value": "R$ 225,00",
+      "lang": "pt-BR",
+      "status": "saved",
+      "alternative": "duas linhas, desconto de 10 por cento; total 225 reais"
+    },
+    "json": {
+      "id": "billing.invoice",
+      "sku": [
+        "A",
+        "B"
+      ],
+      "totalMinor": 22500,
+      "status": "saved"
+    },
+    "summary": "Nota fiscal INV-0001 — R$ 225,00 — salva.",
+    "trace": [
+        "issue_invoice",
+        "add_discount",
+        "cancel_invoice"
+      ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "command": "commit",
+  "data": {
+    "projections": {
+      "json": "{\"alternative\":\"10000 multiplicado por (1 mais 14,75%) elevado a 3; arredondamento NBR 5891 para 2 casas\",\"id\":\"calc.amount\",\"lang\":\"pt-BR\",\"name\":\"Montante\",\"nature\":\"money\",\"status\":\"saved\",\"value\":\"R$ 15.109,78\"}",
+      "semantic": {
+        "id": "calc.amount",
+        "name": "Montante",
+        "nature": "money",
+        "value": "R$ 15.109,78",
+        "lang": "pt-BR",
+        "status": "saved",
+        "alternative": "10000 multiplicado por (1 mais 14,75%) elevado a 3; arredondamento NBR 5891 para 2 casas"
+      },
+      "summary": "Montante: R$ 15.109,78 (pt-BR, BRL); NBR 5891, 2 casas; assinatura 2eb85872.",
+      "trace": {
+        "ast": {
+          "expression": {
+            "principal": 10000,
+            "rate": {
+              "n": 1475,
+              "d": 10000
+            },
+            "time": 3
+          },
+          "policy": {
+            "actorHash": "a7f3c9",
+            "contextLabel": "financial",
+            "encoder": "HEX",
+            "roundStrategy": "NBR5891",
+            "sealPolicyId": "policy.calculo.v1"
+          },
+          "rounding": {
+            "places": 2,
+            "strategy": "NBR5891"
+          },
+          "version": "calc.v1"
+        },
+        "finalResult": {
+          "n": 96702579,
+          "d": 6400
+        },
+        "roundStrategy": "NBR5891",
+        "signature": "2eb85872"
+      }
+    }
+  },
+  "error": null,
+  "success": true,
+  "warnings": []
+}

@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "manifestsHash": "666a0cf6",
+    "tokens": [
+        "billing",
+        "payments"
+    ],
+    "contracts": {
+        "billing": {
+            "token": "billing",
+            "contracts": [
+                "Invoicing",
+                "Invoices",
+                "Clock",
+                "IdGen",
+                "EventBus",
+                "Telemetry",
+                "Invoice",
+                "Line",
+                "DomainEvent",
+                "AppError",
+                "InvoiceDoc",
+                "SemanticNode",
+                "EVENTS"
+            ]
+        },
+        "payments": {
+            "token": "payments",
+            "contracts": [
+                "Payments",
+                "Received",
+                "InvoiceIssuedListener"
+            ]
+        }
+    }
+}

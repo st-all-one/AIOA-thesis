@@ -1,0 +1,8 @@
+target/
+build/
+out/
+node_modules/
+obj/
+*.class
+.knudge/.idx/
+.knudge/ai/

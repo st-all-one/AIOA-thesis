@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-134625954-1"></script>
+        <script type="application/javascript">
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-134625954-1');
+        </script>
+
+        <title>Modular Monolith: A Primer &mdash; Kamil Grzybek</title>
+        <meta name="description" content="Kamil Grzybek Personal Site">    
+        <meta charset="utf-8">
+        <meta name="author" content="Kamil Grzybek">
+        <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- Favicons -->
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style-responsive.css">
+<link rel="stylesheet" href="/css/animate.min.css">
+<link rel="stylesheet" href="/css/vertical-rhythm.min.css">
+<link rel="stylesheet" href="/css/owl.carousel.css">
+<link rel="stylesheet" href="/css/magnific-popup.css">
+    </head>
+    <body class="appear-animate">
+
+        <!-- Page Loader --><div class="page-loader">
+    <div class="loader">Loading...</div>
+</div>
+<!-- End Page Loader -->
+        
+        <!-- Skip to Content -->
+        <a href="#main" class="btn skip-to-content">Skip to Content</a>
+        
+        <div class="page" id="top">
+            
+          <nav class="main-nav js-stick">
+    <div class="full-wrapper relative clearfix">
+        <div class="nav-logo-wrap local-scroll">
+    <a href="/" class="logo">
+        KAMILGRZYBEK.COM
+    </a>
+</div>
+<div class="mobile-nav" role="button" tabindex="0">
+    <i class="fa fa-bars"></i>
+    <span class="sr-only">Menu</span>
+</div>
+        <div class="inner-nav desktop-nav">
+    <ul class="clearlist scroll-nav local-scroll">
+        <li class="active"><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/blog" class="mn-has-sub">Blog <i class="fa fa-angle-down"></i></a>
+            <ul class="mn-sub mn-has-multi">
+                <li class="mn-sub-multi">  
+                    <a class="mn-group-title">Categories</a>
+                    <ul>
+                        <li><a href="/blog/categories/architecture-and-design">Architecture &amp; Design</a></li>
+                        <li><a href="/blog/categories/ddd">Domain-Driven Design</a></li>
+                        <li><a href="/blog/categories/eda">Event-Driven Architecture</a></li>
+                        <li><a href="/blog/categories/dotnet">.NET</a></li>
+                        <li><a href="/blog/categories/all">All categories</a></li>
+                        <li><a href="/blog/">All posts</a></li>
+                    </ul>
+                </li>
+                <li class="mn-sub-multi">  
+                    <a class="mn-group-title">Series</a>
+                    <ul>
+                        <li><a href="/blog/series/automated-tests">Automated Tests</a></li>
+                        <li><a href="/blog/series/modular-monolith">Modular Monolith</a></li>
+                    </ul>
+                </li>
+            </ul>
+        
+        </li>
+        <li>
+            <a href="#" class="mn-has-sub">OSS <i class="fa fa-angle-down"></i></a>
+            
+            <ul class="mn-sub to-right">
+                
+                <li>
+                    <a href="https://github.com/kgrzybek/modular-monolith-with-ddd">Modular Monolith</a>
+                </li>
+                <li>
+                    <a href="https://github.com/kgrzybek/sample-dotnet-core-cqrs-api">.NET Core REST API CQRS</a>
+                </li>
+                <li>
+                    <a href="https://github.com/kgrzybek?tab=repositories">See all</a>
+                </li>
+            </ul>
+            
+        </li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/newsletter">Newsletter</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+</div>
+    </div>
+</nav>
+            
+            <main id="main">
+				<section class="small-section bg-dark-lighter">
+    <div class="relative container align-left">
+        
+        <div class="row">
+            
+            <div class="col-md-8">
+                <h1 class="hs-line-11 font-alt mb-20 mb-xs-0">Blog</h1>
+                <div class="hs-line-4 font-alt">
+                    Post: Modular Monolith: A Primer
+                </div>
+            </div>
+        </div>   
+    </div>
+</section><section class="page-section" style="padding-bottom: 10px">
+    <div class="container relative">
+        
+        <div class="row">
+            
+            <!-- Content -->
+            <div class="col-sm-10 offset-sm-1">
+                
+                <!-- Post -->
+                <div class="blog-item mb-80 mb-xs-40">
+                    
+                    <!-- Text -->
+                    <div class="blog-item-body">
+                        
+                        <h1 class="mt-0 font-alt">Modular Monolith: A Primer</h1>
+                        <div class="blog-item-data">
+                            2019-12-02 <i class="fa fa-folder-open"></i><a href="/blog/categories/architecture-and-design">Architecture &amp; Design </a><span>&nbsp;</span><i class="fa fa-folder-open"></i><a href="/blog/categories/modular-monolith">Modular Monolith </a><span>&nbsp;</span>
+                    </div>
+                        <div class="blog-media mt-40 mb-40 mb-xs-30">
+                                <ul class="clearlist content-slider">
+                                    <li>
+                                        <img src="/images/blog/posts/modular-monolith-primer/Modular_Monolith_a_Primer-825x510.jpg" alt="">
+                                    </li>
+                                </ul>
+                            </div>
+                        
+                        <h2 id="introduction">Introduction</h2>
+<p>Many years have passed since the rise of the popularity of microservice architecture and it is still one of the main topics discussed in the context of the system architecture. The popularity of cloud solutions, containerization and advanced tools supporting the development and maintenance of distributed systems (such as Kubernetes) is even more conducive to this phenomenon.</p>
+<p>Observing what is happening in the community, companies and during conversations with programmers, it can be concluded that most of the new projects are implemented using the microservice architecture. Moreover, some legacy systems are also moving towards this approach.</p>
+<p>Ok, the subject of the post is <em>Modular Monolith</em> and I dwell on microservices, the question is why? Namely, because I think that as an IT industry we have made a false start adopting microservice architecture to such an extent. Instead of <strong>focusing on architectural drivers</strong>, we believed that microservices are medicine for all the evil that sits in monolithic applications. If you have participated in the development of a system that consists of more than one deployment unit, you already know that this is not the case. <strong>Each architecture has its pros and cons</strong> - microservices are no exception. They solve some problems by generating others in return.</p>
+<p>With this entry, I would like to start a series of articles on the architecture of <em>Modular Monolith</em>. I do it for several reasons.</p>
+<p>First of all, I would like to refute the myth that you cannot make a high-class system in monolithic architecture. Secondly, I would like to dispel doubts about the definition of this architecture and its appearance - many people interpret it differently. Thirdly, I treat this series of posts as an extension and addition to my implementation of <a href="https://github.com/kgrzybek/modular-monolith-with-ddd">Modular Monolith with DDD</a> architecture, which I shared a few months ago on GitHub and which was very well received (1k stars a month after publication).</p>
+<p>In this introductory post, I will focus on the definition of a <em>Modular Monolith</em> architecture.</p>
+<h2 id="what-is-modular-monolith">What is Modular Monolith?</h2>
+<p>I always try to be precise when I talk or write about technical and business issues, especially when it comes to architecture. I believe that a clear and coherent message is very important. That is why I would like to clearly define what the architecture of the Modular Monolith means to me and how I perceive it.</p>
+<p>Let’s start with the simpler concept, what is <em>Monolith</em>?</p>
+<h3 id="monolith">Monolith</h3>
+<p><a href="https://en.wikipedia.org/wiki/Monolithic_architecture">Wikipedia</a> describes <em>“monolithic architecture”</em> in terms of building construction and not computer science as follows:</p>
+<blockquote>
+<p>Monolithic architecture describes buildings which are carved, cast or excavated from a <u>single piece</u> of material, historically from rock.</p>
+</blockquote>
+<p>In terms of computer science, building is the system and the material is our executable code. So in <em>Monolith Architecture</em>, our <strong>system consists of exactly one piece of executable code</strong> and nothing more.</p>
+<p>Let’s see 2 technical definitions: first one about <a href="https://en.wikipedia.org/wiki/Monolithic_system">Monolith System</a>:</p>
+<blockquote>
+<p>A software system is called “monolithic” if it has a monolithic architecture, in which functionally distinguishable aspects (for example data input and output, data processing, error handling, and the user interface) are all interwoven, rather than containing architecturally separate components.</p>
+</blockquote>
+<p>Second one about <a href="https://whatis.techtarget.com/definition/monolithic-architecture">Monolithic Architecture</a>:</p>
+<blockquote>
+<p>A monolithic architecture is the traditional unified model for the design of a software program. Monolithic, in this context, means composed all in one piece. Monolithic software is designed to be self-contained; components of the program are interconnected and interdependent rather than loosely coupled as is the case with modular software programs</p>
+</blockquote>
+<p>These 2 definitions above (one of the first results in Google) have 2 shared assumptions.</p>
+<p>First, they define that this architecture assumes that all parts of the system form one deployment unit - I will agree with that. The second shared assumption of these definitions is that they assume a lack of modularity in such architecture and I will definitely disagree with that. The phrases <em>“interwoven, rather than containing architecturally separate components”</em> and <em>“components of the program are interconnected and interdependent rather than loosely coupled”</em> very negatively characterize this architecture, assuming that everything is mixed in them. It may be so, but <u>it doesn’t have to be</u>. It is not the ultimate attribute of the Monolith.</p>
+<p>To sum up, <em>Monolith</em> is nothing more than a <strong>system that has exactly one deployment unit</strong>. No less no more.</p>
+<h3 id="modularization">Modularization</h3>
+<p>I’ve defined what <em>Monolith</em> means, let’s get to second aspect: <em>Modularity</em>.</p>
+<p>What does it mean that something is modular according to the <a href="https://dictionary.cambridge.org/dictionary/english/modular">English Dictionary</a>?</p>
+<blockquote>
+<p>Consisting of <u>separate parts</u> that, when combined, form a complete whole/made from a set of separate parts that can be <u>joined together to form a larger object</u></p>
+</blockquote>
+<p>and <em>Modularization</em> itself:</p>
+<blockquote>
+<p>The design or production of something in separate sections</p>
+</blockquote>
+<p>Because it is a general definition, it is not enough for the programming world. Let’s use a more specific technical one about <a href="https://en.wikipedia.org/wiki/Modular_programming">Modular programming</a>:</p>
+<blockquote>
+<p>Modular programming is a software design technique that emphasizes separating the functionality of a program into <u>independent, interchangeable modules</u>, such that each <u>contains everything necessary to execute only one aspect of the desired functionality</u>. A module <u>interface</u> expresses the elements that are provided and required by the module. The elements defined in the interface are detectable by other modules. The implementation contains the working code that corresponds to the elements declared in the interface.</p>
+</blockquote>
+<p>Several important issues have been raised here. In order to have modular architecture, you must have modules and these modules:</p>
+<ul>
+<li>a) must be independent and interchangeable and</li>
+<li>b) must have everything necessary to provide desired functionality and</li>
+<li>c) must have defined interface</li>
+</ul>
+<p>Let’s see what these assumptions mean.</p>
+<h4 id="module-must-be-independent-and-interchangeable">Module must be independent and interchangeable</h4>
+<p>For the module to meet these assumptions, as the name implies, it should be independent. Of course, it is impossible for it to be completely independent because then it means that it does not integrate with other modules. The module will always depend on something, but dependencies should be kept to a minimum. According to the principle: <a href="http://www.kamilgrzybek.com/design/grasp-explained/">Loose Coupling, Strong Cohesion</a>.</p>
+<p>In the diagram below on the left we have a module that has a lot of dependencies and you can definitely not say that it is independent. On the other hand, on the right, the situation is the opposite - the module contains a minimum of dependencies and they are more loose, it is finally more independent:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Module_independence-1024x420.jpg" alt="Module independence"></p>
+<p><em>Module independence</em></p>
+<p>However, the number of dependencies is just one measure of how well our module is independent. The second measure is how strong the dependency is. In other words, do we call it very often using multiple methods or occasionally using one or a few methods?</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Module_independence_strongweak-1024x420.jpg" alt="Strong/Weak dependency"></p>
+<p><em>Strong/Weak dependency</em></p>
+<p>In the first case, it is possible that we have defined the boundaries of our modules incorrectly and we should <strong>merge both modules if they are closely related</strong>:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Module_indpendence_merge-1024x420.jpg" alt="Modules merged"></p>
+<p><em>Modules merged</em></p>
+<p>The last attribute affecting the independence of the module is <strong>the frequency of changes of the modules on which it depends on</strong>. As you can guess - the less often they are changed, the more the module is independent. On the other hand, if changes are frequent - we must change our module often and it loses its independence:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Module_independence_stability-1024x474.jpg" alt="Modules stability_"></p>
+<p><em>Module stability</em></p>
+<p>To sum up, the module’s independence is determined by three main factors:</p>
+<ul>
+<li>number of dependencies</li>
+<li>strength of dependenies</li>
+<li>stability of the modules on which the module depends on</li>
+</ul>
+<h4 id="module-must-have-everything-necessary-to-provide-desired-functionality">Module must have everything necessary to provide desired functionality</h4>
+<p>The module is a very overloaded word and can be used in many contexts with different meanings. A common case here is to call logical layers as modules, e.g. GUI module, application logic module, database access module. Yes, in this context these are also modules but <strong>they provide technical, not business functionality</strong>.</p>
+<p>Thinking about a module in a technical context, only technical changes cause exactly one module to change:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/TechnicalModules_technicalChange-1024x474.jpg" alt="Technical modules and technical change"></p>
+<p><em>Technical modules and technical change</em></p>
+<p>Adding or changing business functionality usually goes through all layers <strong>causing changes in each technical module</strong>:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/TechnicalModule_FeatureChange-1024x421.jpg" alt="Technical modules - new/change business feature"></p>
+<p><em>Technical modules - new/change business feature</em></p>
+<p>The question we have to ask ourselves is: do we more often make changes related to the technical part of our system or changes in business functionality? In my opinion - definitely more often the latter. We rarely exchange the database access layer, logging library or GUI framework. For this reason, the module in the <em>Modular Monolith</em> is a business module that <strong>is able to fully provide a set of desired features</strong>. This kind of design is called <em>“Vertical Slices”</em> and we group these slices in the module:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/BusinessModules_VerticalSlices-1-1024x403.jpg" alt="Business modules and vertical slices"></p>
+<p><em>Business modules and vertical slices</em></p>
+<p>In this way, frequent changes <strong>affect only one module</strong> - it becomes more independent, autonomous and is able to provide functionality by itself.</p>
+<h4 id="module-must-have-defined-interface">Module must have defined interface</h4>
+<p>The last attribute of modularity is a <strong>well-defined interface</strong>. We can’t talk about modular architecture if our modules don’t have a <em>Contract</em>:</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Modules_without_contract-1024x548.jpg" alt="Modules without contract (interface)"></p>
+<p><em>Modules without contract (interface)</em></p>
+<p>A <em>Contract</em> is what we make available outside so it is very important. It is an <em>“entry point”</em> to our module. Good <em>Contract</em> should be unambiguous and contain only what clients of a given contract need. We should keep it stable (to not break our clients) and hide everything else behind it (<a href="https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)">Encapsulation</a>):</p>
+<p><img src="/images/blog/posts/modular-monolith-primer/Modules_with_contract-1024x548.jpg" alt="Modules with contract"></p>
+<p><em>Modules with contract</em></p>
+<p>As you can see in the diagram above, the contract of our module can take different forms. Sometimes it is some kind of <a href="https://en.wikipedia.org/wiki/Facade_pattern">facade</a> for synchronous calls (e.g. public method or REST service), sometimes it can be an published event for asynchronous communication. In any case, everything that we share outside <strong>becomes the public API of the module</strong>. Therefore, <strong>encapsulation is an inseparable element of modularity</strong>.</p>
+<h2 id="summary">Summary</h2>
+<ol>
+<li>Monolith is a system that has exactly one deployment unit.</li>
+<li>Monolith architecture does not imply that the system is poor designed, not modular or bad. It does not say anything about quality.</li>
+<li>Modular Monolith architecture is a explicit name for a Monolith system designed in a modular way.</li>
+<li>To achieve a high level of modularization each module must be independent, has everything necessary to provide desired functionality (separation by business area), encapsulated and have a well-defined interface/contract.</li>
+</ol>
+<p>In the next post I will discuss the pros and cons of <em>Modular Monolith</em> architecture comparing it to the microservices.</p>
+<h2 id="additional-resources">Additional resources</h2>
+<ol>
+<li><a href="https://www.youtube.com/watch?v=5OjqD-ow8GE">Modular Monoliths Video - Simon Brown</a>.</li>
+<li><a href="https://www.youtube.com/watch?v=BOvxJaklcr0">Majestic Modular Monliths - Axel Fontaine</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Modular_programming">Modular programming - Wikipedia</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Monolithic_application">Monolithic application - Wikipedia</a>.</li>
+<li><a href="https://github.com/kgrzybek/modular-monolith-with-ddd">Modular Monolith with DDD - GitHub repository</a>.</li>
+<li><a href="https://jimmybogard.com/vertical-slice-architecture/">Vertical Slice Architecture - Jimmy Bogard</a>.</li>
+</ol>
+<p>Image credits: <a href="https://magnasoma.com/" rel="noopener" target="_blank">Magnasoma</a></p>
+                        
+                        
+                    </div>
+                    <!-- End Text -->
+                    <div class="blog-item-body">
+                            <h2 id="relatedPosts">More in series</h2>
+                            <p>This post is part of the <a href="/blog/series/modular-monolith">Modular Monolith</a> series:</p>
+                            <ol>
+                            <li><a href="/blog/posts/modular-monolith-primer">Modular Monolith: A Primer (this post).</a></li><li><a href="/blog/posts/modular-monolith-architectural-drivers">Modular Monolith: Architectural Drivers.</a></li><li><a href="/blog/posts/modular-monolith-architecture-enforcement">Modular Monolith: Architecture Enforcement.</a></li><li><a href="/blog/posts/modular-monolith-integration-styles">Modular Monolith: Integration Styles.</a></li><li><a href="/blog/posts/modular-monolith-domain-centric-design">Modular Monolith: Domain-Centric Design.</a></li>
+                            </ol>
+                        </div>
+
+                    <div class="blog-item-body">
+                        <div id="disqusPageId" style="visibility: hidden">http://www.kamilgrzybek.com/design/modular-monolith-primer</div>
+                        <h4 class="blog-page-title font-alt">Comments</h4>
+                        <div id="disqus_thread"></div>
+                    </div>
+                </div>
+
+                <script>
+    var disqus_config = function () {
+    var disqusPageId = document.getElementById("disqusPageId").innerHTML;
+    this.page.url = disqusPageId;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = disqusPageId; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://kamil-grzybek.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', new Date().toString());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>   
+</div>
+</div>
+</div>
+</section><section class="page-section" id="news" style="padding-top: 10px">
+    <div class="container relative">
+        <h2 class="section-title font-alt align-left mb-70 mb-sm-40">
+            Related posts 
+            <a href="/blog" class="section-more right">See all blog posts<i class="fa fa-angle-right"></i></a>    
+        </h2>
+        
+        <div class="row multi-columns-row">
+            
+        </div>
+        
+    </div>
+  </section>
+            </main>
+            
+           <footer class="page-section bg-gray-lighter footer pb-60">
+    <div class="container">   
+        <div class="local-scroll mb-30 wow fadeInUp" data-wow-duration="1.2s">
+    <a href="#top"><img src="/images/android-chrome-192x192.png" width="78" height="36" alt="Company logo"><span class="sr-only">Scroll to the top of the page</span></a>
+</div>
+        
+        <div class="footer-social-links mb-30 mb-xs-60">
+    <a href="https://twitter.com/kamgrzybek" title="Twitter" target="_blank"><i class="fa fa-twitter"></i> <span class="sr-only">Twitter profile</span></a>
+    <a href="https://github.com/kgrzybek" title="GitHub" target="_blank"><i class="fa fa-github"></i> <span class="sr-only">GitHub profile</span></a>
+    <a href="https://www.linkedin.com/in/kamilgrzybek/" title="LinkedIn" target="_blank"><i class="fa fa-linkedin"></i> <span class="sr-only">LinkedIn profile</span></a>
+</div>
+        
+        <div class="footer-text">
+            
+    <div class="footer-copy font-alt">
+        © Kamil Grzybek 2023
+    </div>
+    
+    <div class="footer-made">
+        Software Engineering & Architecture
+    </div>
+    <div class="footer-made">
+        <a href="/privacy-policy">Privacy Policy</a>
+    </div>
+    
+</div>    
+     </div>
+     
+     <div class="local-scroll">
+    <a href="#top" class="link-to-top"><i class="fa fa-caret-up"></i><span class="sr-only">Scroll to top</span></a>
+</div>
+</footer>
+        </div>
+            
+        <script type="text/javascript" src="/js/jquery.min.js"></script>
+<script type="text/javascript" src="/js/jquery.easing.1.3.js"></script>
+<script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>        
+<script type="text/javascript" src="/js/SmoothScroll.js"></script>
+<script type="text/javascript" src="/js/jquery.scrollTo.min.js"></script>
+<script type="text/javascript" src="/js/jquery.localScroll.min.js"></script>
+<script type="text/javascript" src="/js/jquery.viewport.mini.js"></script>
+<script type="text/javascript" src="/js/jquery.sticky.js"></script>
+<script type="text/javascript" src="/js/jquery.parallax-1.1.3.js"></script>
+<script type="text/javascript" src="/js/jquery.fitvids.js"></script>
+<script type="text/javascript" src="/js/owl.carousel.min.js"></script>
+<script type="text/javascript" src="/js/isotope.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/imagesloaded.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/jquery.magnific-popup.min.js"></script>
+<script type="text/javascript" src="/js/wow.min.js"></script>
+<script type="text/javascript" src="/js/masonry.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/morphext.js"></script>
+<script type="text/javascript" src="/js/jquery.lazyload.min.js"></script>
+<script type="text/javascript" src="/js/all.js"></script>
+<script type="text/javascript" src="/js/contact-form.js"></script>
+<script type="text/javascript" src="/js/jquery.ajaxchimp.min.js"></script>        
+<!--[if lt IE 10]><script type="text/javascript" src="js/placeholder.js"></script><![endif]-->
+
+        <script id="dsq-count-scr" src="//kamil-grzybek.disqus.com/count.js" async></script>
+    </body>
+</html>

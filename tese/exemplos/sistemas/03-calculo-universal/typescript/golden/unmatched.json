@@ -1,0 +1,13 @@
+{
+  "command": "commit",
+  "data": null,
+  "error": {
+    "code": "unmatched.operation",
+    "hint": "Operacoes validas: commit, hydrate",
+    "message": "Operacao desconhecida.",
+    "reproduce": "repo run <verb> --json",
+    "retryable": false
+  },
+  "success": false,
+  "warnings": []
+}

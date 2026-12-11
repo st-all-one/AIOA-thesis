@@ -1,0 +1,8 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+// Superfície de máquina: stdout é um envelope JSON, stderr é só log.
+require_once dirname(__DIR__) . '/tools/autoload.php';
+
+exit(\Repo\Api\main($argv));

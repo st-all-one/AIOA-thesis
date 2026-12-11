@@ -1,0 +1,3 @@
+#!/bin/sh
+# Machine surface: every command speaks one JSON envelope on stdout.
+exec node --experimental-strip-types "$(dirname "$0")/repo.ts" "$@"

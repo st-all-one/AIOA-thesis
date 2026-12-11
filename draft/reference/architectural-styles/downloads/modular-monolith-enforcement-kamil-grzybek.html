@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-134625954-1"></script>
+        <script type="application/javascript">
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-134625954-1');
+        </script>
+
+        <title>Modular Monolith: Architecture Enforcement &mdash; Kamil Grzybek</title>
+        <meta name="description" content="Kamil Grzybek Personal Site">    
+        <meta charset="utf-8">
+        <meta name="author" content="Kamil Grzybek">
+        <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <!-- Favicons -->
+        <link rel="shortcut icon" href="/images/favicon.png">
+
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style-responsive.css">
+<link rel="stylesheet" href="/css/animate.min.css">
+<link rel="stylesheet" href="/css/vertical-rhythm.min.css">
+<link rel="stylesheet" href="/css/owl.carousel.css">
+<link rel="stylesheet" href="/css/magnific-popup.css">
+    </head>
+    <body class="appear-animate">
+
+        <!-- Page Loader --><div class="page-loader">
+    <div class="loader">Loading...</div>
+</div>
+<!-- End Page Loader -->
+        
+        <!-- Skip to Content -->
+        <a href="#main" class="btn skip-to-content">Skip to Content</a>
+        
+        <div class="page" id="top">
+            
+          <nav class="main-nav js-stick">
+    <div class="full-wrapper relative clearfix">
+        <div class="nav-logo-wrap local-scroll">
+    <a href="/" class="logo">
+        KAMILGRZYBEK.COM
+    </a>
+</div>
+<div class="mobile-nav" role="button" tabindex="0">
+    <i class="fa fa-bars"></i>
+    <span class="sr-only">Menu</span>
+</div>
+        <div class="inner-nav desktop-nav">
+    <ul class="clearlist scroll-nav local-scroll">
+        <li class="active"><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/blog" class="mn-has-sub">Blog <i class="fa fa-angle-down"></i></a>
+            <ul class="mn-sub mn-has-multi">
+                <li class="mn-sub-multi">  
+                    <a class="mn-group-title">Categories</a>
+                    <ul>
+                        <li><a href="/blog/categories/architecture-and-design">Architecture &amp; Design</a></li>
+                        <li><a href="/blog/categories/ddd">Domain-Driven Design</a></li>
+                        <li><a href="/blog/categories/eda">Event-Driven Architecture</a></li>
+                        <li><a href="/blog/categories/dotnet">.NET</a></li>
+                        <li><a href="/blog/categories/all">All categories</a></li>
+                        <li><a href="/blog/">All posts</a></li>
+                    </ul>
+                </li>
+                <li class="mn-sub-multi">  
+                    <a class="mn-group-title">Series</a>
+                    <ul>
+                        <li><a href="/blog/series/automated-tests">Automated Tests</a></li>
+                        <li><a href="/blog/series/modular-monolith">Modular Monolith</a></li>
+                    </ul>
+                </li>
+            </ul>
+        
+        </li>
+        <li>
+            <a href="#" class="mn-has-sub">OSS <i class="fa fa-angle-down"></i></a>
+            
+            <ul class="mn-sub to-right">
+                
+                <li>
+                    <a href="https://github.com/kgrzybek/modular-monolith-with-ddd">Modular Monolith</a>
+                </li>
+                <li>
+                    <a href="https://github.com/kgrzybek/sample-dotnet-core-cqrs-api">.NET Core REST API CQRS</a>
+                </li>
+                <li>
+                    <a href="https://github.com/kgrzybek?tab=repositories">See all</a>
+                </li>
+            </ul>
+            
+        </li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/speaking">Speaking</a></li>
+        <li><a href="/newsletter">Newsletter</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+</div>
+    </div>
+</nav>
+            
+            <main id="main">
+				<section class="small-section bg-dark-lighter">
+    <div class="relative container align-left">
+        
+        <div class="row">
+            
+            <div class="col-md-8">
+                <h1 class="hs-line-11 font-alt mb-20 mb-xs-0">Blog</h1>
+                <div class="hs-line-4 font-alt">
+                    Post: Modular Monolith: Architecture Enforcement
+                </div>
+            </div>
+        </div>   
+    </div>
+</section><section class="page-section" style="padding-bottom: 10px">
+    <div class="container relative">
+        
+        <div class="row">
+            
+            <!-- Content -->
+            <div class="col-sm-10 offset-sm-1">
+                
+                <!-- Post -->
+                <div class="blog-item mb-80 mb-xs-40">
+                    
+                    <!-- Text -->
+                    <div class="blog-item-body">
+                        
+                        <h1 class="mt-0 font-alt">Modular Monolith: Architecture Enforcement</h1>
+                        <div class="blog-item-data">
+                            2020-03-22 <i class="fa fa-folder-open"></i><a href="/blog/categories/architecture-design"> </a><span>&nbsp;</span><i class="fa fa-folder-open"></i><a href="/blog/categories/modular-monolith">Modular Monolith </a><span>&nbsp;</span>
+                    </div>
+                        <div class="blog-media mt-40 mb-40 mb-xs-30">
+                                <ul class="clearlist content-slider">
+                                    <li>
+                                        <img src="/images/blog/posts/modular-monolith-architecture-enforcement/Monolith_arch_enforcement-825x510.jpg" alt="">
+                                    </li>
+                                </ul>
+                            </div>
+                        
+                        <h2 id="introduction">Introduction</h2>
+<p>In previous posts we discussed what is the architecture of <em>Modular Monolith</em> and architectural drivers that can affect its choice. In this post, I would like to focus on ways <u>to enforce chosen architecture</u>.</p>
+<p>The methods described below are not just about the modular monolith architecture, it can be said that there are universal. Nevertheless, due to the monolithic nature, the size of the codebase and the ease of its changes, they are particularly important in enforcing architecture.</p>
+<h2 id="model-code-gap">Model-code gap</h2>
+<p>Let’s assume that based on current architectural drivers, you decided on the architecture of a <em>Modular Monolith</em>. Let’s also assume that you have predefined your module boundaries and solution architecture. You chose the technology, approach, way of communication between modules, way of persistence.</p>
+<p>Everything has been documented in the form of a solution architecture document/description (<a href="https://en.wikipedia.org/wiki/Software_architecture_description">SAD</a>) or you made just a few diagrams (using UML, C4 model or simply arrows and boxes). You’ve done enough up-front design, you can start the first iterations of implementation.</p>
+<p>At the beginning it is very simple. It does not have much functionality, there is little code, it is easily maintained and consistent with modeled architecture. There is a lot of time and even if something goes wrong it is easy to refactor. So far so good.</p>
+<p>However, at some point it is not easy anymore. Functionalities and code are increasing, requirements changes are starting to appear, deadlines are chasing. We start making shortcuts and our implementation begins to differ significantly from the design. In the case of the <em>Modular Monolith</em> architecture, we most often lose in this way modularity, independence and everything begins to communicate with everything. Another <a href="https://en.wikipedia.org/wiki/Big_ball_of_mud">Big Ball Of Mud</a> made:</p>
+<p><img src="/images/blog/posts/modular-monolith-architecture-enforcement/BBoM.jpg" alt="BBoM"></p>
+<blockquote>
+<p>It was supposed to be like never before, it ended as always</p>
+</blockquote>
+<p>George Fairbanks in his book <a href="https://www.amazon.com/Just-Enough-Software-Architecture-Risk-Driven/dp/0984618104">Just Enough Software Architecture: A Risk-Driven Approach</a> the phenomenon described above defines as follows:</p>
+<blockquote>
+<p>Your architecture models and your source code will not show the same things. The difference between them is the model-code gap.</p>
+</blockquote>
+<p>and later:</p>
+<blockquote>
+<p>Whether you start with source code and build a model, or do the reverse, you must manage two representations of your solution. Initially, the code and models might correspond perfectly, but over time they tend to diverge. Code evolves as features are added and bugs are fixed. Models evolve in response to challenges or planning needs. Divergence happens when the evolution of one or the other yields inconsistencies.</p>
+</blockquote>
+<p>Are we always doomed to such an end in the long run? Well no. It certainly requires a lot of discipline from ourselves, but discipline is not everything. We need to apply appropriate practices and approaches that keep our architecture in check. What are these approaches then?</p>
+<h2 id="architecture-enforcement">Architecture enforcement</h2>
+<p>When describing the tools to check whether our implementation is consistent with the assumed design, we must take into account 2 aspects.</p>
+<p>The first aspect is <u>the possibilities</u> that the tool gives us. As we know architecture is a set of rules at different levels of abstraction, sometimes hard to define. Not to mention that we have to check them out.</p>
+<p>The second aspect is <u>how quickly we get feedback</u>. Of course, the sooner the better because we are able to fix something faster. The faster we fix something, the less impact this error has on our architecture later.</p>
+<p>Considering the following assumptions, when it comes to architectural enforcement we can do it on 3 different levels: through the compiler, automated tests and code review.</p>
+<p><img src="/images/blog/posts/modular-monolith-architecture-enforcement/Modular-Monolith_-Architecture-Enforcement-Enforcement-tools-1024x642.jpg" alt="Architecture enforcement approaches"></p>
+<p><em>Architecture enforcement approaches</em></p>
+<h2 id="compile-time">Compile-time</h2>
+<p><strong>The compiler is your best friend</strong>. It is able to quickly check for you many things that would take you a long time. In addition, the compiler cannot be wrong, people can. In that case, why so rarely do we use the compiler to take responsibility for compliance with our chosen architecture? Why we do not want to use its possibilities to the maximum?</p>
+<p>The first main sin is the everything is <u>public</u> principle. According to the definition of modularity, modules should communicate through well-defined interfaces, which means they should be encapsulated. If everything is public, there is no encapsulation.</p>
+<p>Unfortunately, the programming community favors this phenomenon by:</p>
+<ul>
+<li>tutorials</li>
+<li>sample projects</li>
+<li>IDE (creating public classes by default)</li>
+</ul>
+<p>We should definitely change the approach to <strong>private by default</strong>. If something cannot be private, let it be available within the module’s range, but still inaccessible to others.</p>
+<p>How to do it? Unfortunately, we have limited options in .NET. The only thing we can do is to separate the module into a separate assembly and use the “internal” access modifier. There is almost a war between supporters of all code in one project (assembly) and supporters of splitting into many projects.</p>
+<p>The former say assembly is an implementation unit. Yes, but since we have no other way to encapsulate our modules, the division into projects seems to be a sensible solution. Additionally, thanks to checking references, adding incorrect dependencies (e.g. from the domain to the infrastructure) will be difficult or even impossible.</p>
+<p>Lack of encapsulation is one of the most common sins I see, but not the only one. Others are not using immutability (unnecessary setters) or strong typing (primitive obsession) for example.</p>
+<p>Generally speaking, we should use our language in such a way that the compiler can catch as many mistakes for us. It is the most efficient approach to enforce architecture of system.</p>
+<p><img src="/images/blog/posts/modular-monolith-architecture-enforcement/Modular-Monolith_-Architecture-Enforcement-Compile-time-1024x555.jpg" alt="Architecture enforcement - compile-time"></p>
+<p><em>Architecture enforcement - compile-time</em></p>
+<h2 id="automated-tests">Automated tests</h2>
+<p>Not everything can be checked using a compiler. This does not mean, however, that we must check it manually. On the contrary, the computer can still do it for us. In that case, we can use 2 mechanisms - static code analysis and automated tests.</p>
+<h3 id="static-code-analysis">Static code analysis</h3>
+<p>I will start with a more familiar and common method - a static code analyzer. Certainly, most have heard about such tools as <a href="https://www.sonarqube.org/sonarqube-8-2/">SonarQube</a> or <a href="https://www.ndepend.com/">NDepend</a>. These are tools that automatically perform static analysis of our code and based on they provide metrics information that may be very useful to us. Of course, static code analyzers we can connect to CI process and get feedback on a regular basis.</p>
+<p><img src="/images/blog/posts/modular-monolith-architecture-enforcement/Modular-Monolith_-Architecture-Enforcement-Copy-of-Compile-time-1024x292.jpg" alt="Architecture Enforcement - static analysis"></p>
+<p><em>Architecture Enforcement - static analysis</em></p>
+<h3 id="architecture-tests">Architecture tests</h3>
+<p>Architecture tests are another way less known but gaining popularity. These are unit tests, but instead of testing business functionalities they test our codebase in the context of architecture. Most often, such tests are written based on a library dedicated to this type of tests. Such a test may look like this:</p>
+<pre is:raw="" class="astro-code" style="background-color: #282A36; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;"><code><span class="line"><span style="color: #6272A4">// Architecture test - value object should be immutable</span></span>
+<span class="line"><span style="color: #F8F8F2">[</span><span style="color: #8BE9FD">Test</span><span style="color: #F8F8F2">]</span></span>
+<span class="line"><span style="color: #FF79C6">public</span><span style="color: #F8F8F2"> </span><span style="color: #8BE9FD">void</span><span style="color: #F8F8F2"> </span><span style="color: #50FA7B">ValueObject_Should_Be_Immutable</span><span style="color: #F8F8F2">()</span></span>
+<span class="line"><span style="color: #F8F8F2">{</span></span>
+<span class="line"><span style="color: #F8F8F2">	</span><span style="color: #FF79C6">var</span><span style="color: #F8F8F2"> types </span><span style="color: #FF79C6">=</span><span style="color: #F8F8F2"> Types.</span><span style="color: #50FA7B">InAssembly</span><span style="color: #F8F8F2">(DomainAssembly)</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">That</span><span style="color: #F8F8F2">()</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">Inherit</span><span style="color: #F8F8F2">(</span><span style="color: #FF79C6">typeof</span><span style="color: #F8F8F2">(</span><span style="color: #8BE9FD">ValueObject</span><span style="color: #F8F8F2">))</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">GetTypes</span><span style="color: #F8F8F2">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #F8F8F2">	</span><span style="color: #50FA7B">AssertAreImmutable</span><span style="color: #F8F8F2">(types);</span></span>
+<span class="line"><span style="color: #F8F8F2">}</span></span></code></pre>
+<pre is:raw="" class="astro-code" style="background-color: #282A36; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;"><code><span class="line"><span style="color: #6272A4">// Architecture test - domain layer does not have dependency to infrastructure</span></span>
+<span class="line"><span style="color: #F8F8F2">[</span><span style="color: #8BE9FD">Test</span><span style="color: #F8F8F2">]</span></span>
+<span class="line"><span style="color: #FF79C6">public</span><span style="color: #F8F8F2"> </span><span style="color: #8BE9FD">void</span><span style="color: #F8F8F2"> </span><span style="color: #50FA7B">DomainLayer_DoesNotHaveDependency_ToInfrastructureLayer</span><span style="color: #F8F8F2">()</span></span>
+<span class="line"><span style="color: #F8F8F2">{</span></span>
+<span class="line"><span style="color: #F8F8F2">	</span><span style="color: #FF79C6">var</span><span style="color: #F8F8F2"> result </span><span style="color: #FF79C6">=</span><span style="color: #F8F8F2"> Types.</span><span style="color: #50FA7B">InAssembly</span><span style="color: #F8F8F2">(DomainAssembly)</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">Should</span><span style="color: #F8F8F2">()</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">NotHaveDependencyOn</span><span style="color: #F8F8F2">(ApplicationAssembly.</span><span style="color: #50FA7B">GetName</span><span style="color: #F8F8F2">().Name)</span></span>
+<span class="line"><span style="color: #F8F8F2">		.</span><span style="color: #50FA7B">GetResult</span><span style="color: #F8F8F2">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #F8F8F2">	</span><span style="color: #50FA7B">AssertArchTestResult</span><span style="color: #F8F8F2">(result);</span></span>
+<span class="line"><span style="color: #F8F8F2">}</span></span></code></pre>
+<p>We can check many things with these tests. Libraries for this (such as <a href="https://github.com/BenMorris/NetArchTest">NetArchTests</a> or <a href="https://www.archunit.org/">ArchUnit</a>) allow a lot and writing something different is not a difficult task. A complete example of using such tests can be found <a href="https://github.com/kgrzybek/modular-monolith-with-ddd/tree/master/src/Modules/Meetings/Tests/ArchTests">here</a>.</p>
+<p><img src="/images/blog/posts/modular-monolith-architecture-enforcement/Modular-Monolith_-Architecture-Enforcement-Architecture-tests-1024x620.jpg" alt="Architecture Enforcement – architecture tests"></p>
+<p><em>Architecture Enforcement – architecture tests</em></p>
+<h2 id="code-review">Code review</h2>
+<p>If we are not able to check the compliance of our solution with the chosen architecture using a computer (compiler, automated tests), we have the last tool - code review. Thanks to the code review, we can check everything that a computer cannot do for us, but it has some disadvantages.</p>
+<p>The first disadvantage is that people can be wrong, so the probability of missing an architectural decision break attempt is relatively high.</p>
+<p>The second drawback, of course, is the large amount of time we need to spend on code-review. Of course, this is not a waste of time and we can not give it up, but it must always be included in the estimates of the project.</p>
+<p>The conclusion is obvious - to enforce architecture we should use the computer as much as possible and treat code-review as the last line of defense. The question is how to strengthen this line of defense, i.e. how to reduce the time and probability of missing something during code-review? We can use <em>Architecture Decisions Records (ADR)</em>.</p>
+<h3 id="architecture-decisions-records-adr">Architecture Decisions Records (ADR)</h3>
+<p>What is the <em>Architecture Decisions Record</em>? Let me quote a definition from the most popular <a href="https://github.com/joelparkerhenderson/architecture_decision_record">GitHub repository</a> related to this topic:</p>
+<blockquote>
+<p>An architectural decision record (ADR) is a document that captures an important architectural decision made along with its context and consequences.</p>
+</blockquote>
+<p>Such a document is usually stored in the version control system, which is also recommended (as the approach itself) by the popular <a href="https://www.thoughtworks.com/radar/techniques/lightweight-architecture-decision-records">technology radar</a> from ThoughtWorks company.</p>
+<p>My advice is to start by describing your decisions as simply and quickly as possible. Without unnecessary ceremonies, choose a simple template (e.g. <a href="https://github.com/joelparkerhenderson/architecture-decision-record/blob/main/templates/decision-record-template-by-michael-nygard/index.md">the one proposed by Michael Nygard</a>), where are the most important elements - context, decision, and consequences. But how does this relate to the discussed code-review?</p>
+<p>First, all decisions become public, everyone has access to them and they are described. There is no such thing that someone says <em>“I did not know”</em>. As such decisions are by definition important, <strong>everyone must know them and follow them</strong>.</p>
+<p>The second thing is it speeds up the code-review process, because instead of writing why something is wrong, you can just paste the link to the appropriate <em>ADR</em> instead of explaining why we do it like that, what was the decision, when and in what context.</p>
+<h2 id="summary">Summary</h2>
+<p>Each system has some architecture. The question is: <strong>whether you will shape the architecture of your system or whether it will shape itself</strong>? Certainly, the first option is better because the second one may condemn us to big failure.</p>
+<p>Architecture enforcement is the responsibility of every team member (not just the architect), that’s why the way we do it is so important. It’s a process that requires commitment. The techniques I mentioned can significantly facilitate and improve the process of architectural enforcement while maintaining the quality of our system at the appropriate level.</p>
+<h2 id="additional-resources">Additional Resources</h2>
+<ol>
+<li><a href="https://blogs.oracle.com/javamagazine/unit-test-your-architecture-with-archunit">Unit Test Your Architecture with ArchUnit - Jonas Havers, article</a></li>
+<li><a href="https://resources.sei.cmu.edu/asset_files/Presentation/2017_017_001_497746.pdf">Architecture Decision Records in Action presentation - Michael Keeling, Joe Runde, presentation</a></li>
+<li><a href="https://www.oreilly.com/library/view/design-it/9781680502923/">Design It! - Michael Keeling, book</a></li>
+<li><a href="https://github.com/kgrzybek/modular-monolith-with-ddd">Modular Monolith with DDD - Kamil Grzybek, GitHub repository</a></li>
+<li><a href="https://www.youtube.com/watch?v=5OjqD-ow8GE">“Modular Monoliths” - Simon Brown, video</a></li>
+</ol>
+<p>Image credits: <a href="https://magnasoma.com/" rel="noopener" target="_blank">nanibystudio</a></p>
+                        
+                        
+                    </div>
+                    <!-- End Text -->
+                    <div class="blog-item-body">
+                            <h2 id="relatedPosts">More in series</h2>
+                            <p>This post is part of the <a href="/blog/series/modular-monolith">Modular Monolith</a> series:</p>
+                            <ol>
+                            <li><a href="/blog/posts/modular-monolith-primer">Modular Monolith: A Primer.</a></li><li><a href="/blog/posts/modular-monolith-architectural-drivers">Modular Monolith: Architectural Drivers.</a></li><li><a href="/blog/posts/modular-monolith-architecture-enforcement">Modular Monolith: Architecture Enforcement (this post).</a></li><li><a href="/blog/posts/modular-monolith-integration-styles">Modular Monolith: Integration Styles.</a></li><li><a href="/blog/posts/modular-monolith-domain-centric-design">Modular Monolith: Domain-Centric Design.</a></li>
+                            </ol>
+                        </div>
+
+                    <div class="blog-item-body">
+                        <div id="disqusPageId" style="visibility: hidden">https://www.kamilgrzybek.com/design/modular-monolith-architecture-enforcement</div>
+                        <h4 class="blog-page-title font-alt">Comments</h4>
+                        <div id="disqus_thread"></div>
+                    </div>
+                </div>
+
+                <script>
+    var disqus_config = function () {
+    var disqusPageId = document.getElementById("disqusPageId").innerHTML;
+    this.page.url = disqusPageId;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = disqusPageId; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://kamil-grzybek.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', new Date().toString());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>   
+</div>
+</div>
+</div>
+</section><section class="page-section" id="news" style="padding-top: 10px">
+    <div class="container relative">
+        <h2 class="section-title font-alt align-left mb-70 mb-sm-40">
+            Related posts 
+            <a href="/blog" class="section-more right">See all blog posts<i class="fa fa-angle-right"></i></a>    
+        </h2>
+        
+        <div class="row multi-columns-row">
+            
+        </div>
+        
+    </div>
+  </section>
+            </main>
+            
+           <footer class="page-section bg-gray-lighter footer pb-60">
+    <div class="container">   
+        <div class="local-scroll mb-30 wow fadeInUp" data-wow-duration="1.2s">
+    <a href="#top"><img src="/images/android-chrome-192x192.png" width="78" height="36" alt="Company logo"><span class="sr-only">Scroll to the top of the page</span></a>
+</div>
+        
+        <div class="footer-social-links mb-30 mb-xs-60">
+    <a href="https://twitter.com/kamgrzybek" title="Twitter" target="_blank"><i class="fa fa-twitter"></i> <span class="sr-only">Twitter profile</span></a>
+    <a href="https://github.com/kgrzybek" title="GitHub" target="_blank"><i class="fa fa-github"></i> <span class="sr-only">GitHub profile</span></a>
+    <a href="https://www.linkedin.com/in/kamilgrzybek/" title="LinkedIn" target="_blank"><i class="fa fa-linkedin"></i> <span class="sr-only">LinkedIn profile</span></a>
+</div>
+        
+        <div class="footer-text">
+            
+    <div class="footer-copy font-alt">
+        © Kamil Grzybek 2023
+    </div>
+    
+    <div class="footer-made">
+        Software Engineering & Architecture
+    </div>
+    <div class="footer-made">
+        <a href="/privacy-policy">Privacy Policy</a>
+    </div>
+    
+</div>    
+     </div>
+     
+     <div class="local-scroll">
+    <a href="#top" class="link-to-top"><i class="fa fa-caret-up"></i><span class="sr-only">Scroll to top</span></a>
+</div>
+</footer>
+        </div>
+            
+        <script type="text/javascript" src="/js/jquery.min.js"></script>
+<script type="text/javascript" src="/js/jquery.easing.1.3.js"></script>
+<script type="text/javascript" src="/js/bootstrap.bundle.min.js"></script>        
+<script type="text/javascript" src="/js/SmoothScroll.js"></script>
+<script type="text/javascript" src="/js/jquery.scrollTo.min.js"></script>
+<script type="text/javascript" src="/js/jquery.localScroll.min.js"></script>
+<script type="text/javascript" src="/js/jquery.viewport.mini.js"></script>
+<script type="text/javascript" src="/js/jquery.sticky.js"></script>
+<script type="text/javascript" src="/js/jquery.parallax-1.1.3.js"></script>
+<script type="text/javascript" src="/js/jquery.fitvids.js"></script>
+<script type="text/javascript" src="/js/owl.carousel.min.js"></script>
+<script type="text/javascript" src="/js/isotope.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/imagesloaded.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/jquery.magnific-popup.min.js"></script>
+<script type="text/javascript" src="/js/wow.min.js"></script>
+<script type="text/javascript" src="/js/masonry.pkgd.min.js"></script>
+<script type="text/javascript" src="/js/morphext.js"></script>
+<script type="text/javascript" src="/js/jquery.lazyload.min.js"></script>
+<script type="text/javascript" src="/js/all.js"></script>
+<script type="text/javascript" src="/js/contact-form.js"></script>
+<script type="text/javascript" src="/js/jquery.ajaxchimp.min.js"></script>        
+<!--[if lt IE 10]><script type="text/javascript" src="js/placeholder.js"></script><![endif]-->
+
+        <script id="dsq-count-scr" src="//kamil-grzybek.disqus.com/count.js" async></script>
+    </body>
+</html>

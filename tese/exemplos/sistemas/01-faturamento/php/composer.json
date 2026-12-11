@@ -1,0 +1,4 @@
+{
+  "name": "faturamento/faturamento",
+  "autoload": { "psr-4": { "Faturamento\\": "" } }
+}

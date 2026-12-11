@@ -1,0 +1,13 @@
+{
+  "command": "hydrate",
+  "data": null,
+  "error": {
+    "code": "policy.mismatch",
+    "hint": "Use a politica selada do traco.",
+    "message": "Politica selada divergente.",
+    "reproduce": "repo run hydrate --json",
+    "retryable": false
+  },
+  "success": false,
+  "warnings": []
+}

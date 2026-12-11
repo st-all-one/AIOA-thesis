@@ -1,0 +1,11 @@
+{
+  "name": "billing-ai-first-ts",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "test": "node --experimental-strip-types --test billing/tests/*.test.ts payments/tests/*.test.ts",
+    "verify": "node --experimental-strip-types repo.ts verify --all",
+    "repo": "node --experimental-strip-types repo.ts"
+  }
+}

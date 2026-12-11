@@ -1,0 +1,7 @@
+{
+  "code": "unmatched.operation",
+  "message": "Operação desconhecida.",
+  "reproduce": "repo run <verb> --json",
+  "hint": "Operações válidas: issue_invoice, add_discount, cancel_invoice",
+  "retryable": false
+}

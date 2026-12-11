@@ -1,0 +1,570 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head><meta charset="UTF-8">
+<title>What do you mean by “Event-Driven”?</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8" /><script defer src="https://cloud.umami.is/script.js" data-website-id="eb12527f-b713-4afa-905a-8a50f8a7f157"></script>
+<meta content = 'summary' name = 'twitter:card'></meta>
+
+<meta content = '16665197' name = 'twitter:site:id'></meta>
+
+<meta content = '@martinfowler' name = 'twitter:site'></meta>
+
+<meta content = 'What do you mean by “Event-Driven”?' property = 'og:title'></meta>
+
+<meta content = 'https://martinfowler.com/articles/201701-event-driven.html' property = 'og:url'></meta>
+
+<meta content = 'Some notes on the different patterns that may be present when people talk about event-driven architectures.' property = 'og:description'></meta>
+
+<meta content = 'https://martinfowler.com/logo-sq.png' property = 'og:image'></meta>
+
+<meta content = 'martinfowler.com' property = 'og:site_name'></meta>
+
+<meta content = 'article' property = 'og:type'></meta>
+
+<meta content = '2017-02-07' property = 'og:article:modified_time'></meta>
+
+<meta content = 'width=device-width, initial-scale=1' name = 'viewport'></meta>
+
+<link href = '/article.css' rel = 'stylesheet' type = 'text/css'></link>
+</head>
+
+<body><header id = 'banner' style = 'background-image: url("/img/zakim.png"); background-repeat: no-repeat'>
+
+<div class = 'name-logo'><a href = 'https://martinfowler.com'><img src = '/mf-name-white.png'></img></a></div>
+  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'menu-button navmenu-button'><a class = 'icon icon-bars' href = '#navmenu-bottom'></a></div>
+
+<nav class = 'top-menu'>
+<ul>
+<li><a class = '' href = 'https://refactoring.com'>Refactoring</a></li>
+
+<li><a class = '' href = '/agile.html'>Agile</a></li>
+
+<li><a class = '' href = '/architecture'>Architecture</a></li>
+
+<li><a class = '' href = '/aboutMe.html'>About</a></li>
+
+<li><a class = 'tw' href = 'https://www.thoughtworks.com/engineering'>Thoughtworks</a></li>
+
+<li><a class = 'icon icon-rss' href = '/feed.atom' title = 'feed'></a></li>
+
+<li><a class = 'icon icon-twitter' href = 'https://www.twitter.com/martinfowler' title = 'Twitter stream'></a></li>
+
+<li class = 'icon'><a href = 'https://toot.thoughtworks.com/@mfowler' title = 'Mastodon stream'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2595 13.9898C20.9852 15.4006 18.8033 16.9446 16.2974 17.2439C14.9907 17.3998 13.7041 17.5431 12.3321 17.4802C10.0885 17.3774 8.31809 16.9446 8.31809 16.9446C8.31809 17.163 8.33156 17.371 8.3585 17.5655C8.65019 19.7797 10.5541 19.9124 12.3576 19.9742C14.1779 20.0365 15.7987 19.5254 15.7987 19.5254L15.8735 21.1711C15.8735 21.1711 14.6003 21.8548 12.3321 21.9805C11.0814 22.0493 9.52849 21.9491 7.71973 21.4703C3.79684 20.432 3.12219 16.2504 3.01896 12.0074C2.98749 10.7477 3.00689 9.55981 3.00689 8.56632C3.00689 4.22771 5.84955 2.95599 5.84955 2.95599C7.2829 2.29772 9.74238 2.0209 12.2993 2H12.3621C14.919 2.0209 17.3801 2.29772 18.8133 2.95599C18.8133 2.95599 21.6559 4.22771 21.6559 8.56632C21.6559 8.56632 21.6916 11.7674 21.2595 13.9898ZM18.3029 8.9029C18.3029 7.82924 18.0295 6.97604 17.4805 6.34482C16.9142 5.71359 16.1726 5.39001 15.2522 5.39001C14.187 5.39001 13.3805 5.79937 12.8473 6.61819L12.3288 7.48723L11.8104 6.61819C11.2771 5.79937 10.4706 5.39001 9.40554 5.39001C8.485 5.39001 7.74344 5.71359 7.17719 6.34482C6.62807 6.97604 6.3547 7.82924 6.3547 8.9029V14.1562H8.43597V9.05731C8.43597 7.98246 8.88822 7.4369 9.79281 7.4369C10.793 7.4369 11.2944 8.08408 11.2944 9.36376V12.1547H13.3634V9.36376C13.3634 8.08408 13.8646 7.4369 14.8648 7.4369C15.7694 7.4369 16.2216 7.98246 16.2216 9.05731V14.1562H18.3029V8.9029Z"></path></svg>
+</a></li>
+
+<li class = 'icon'><a href = 'https://www.linkedin.com/in/martin-fowler-com/' title = 'LinkedIn'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.00098 3H20.001C20.5533 3 21.001 3.44772 21.001 4V20C21.001 20.5523 20.5533 21 20.001 21H4.00098C3.44869 21 3.00098 20.5523 3.00098 20V4C3.00098 3.44772 3.44869 3 4.00098 3ZM5.00098 5V19H19.001V5H5.00098ZM7.50098 9C6.67255 9 6.00098 8.32843 6.00098 7.5C6.00098 6.67157 6.67255 6 7.50098 6C8.3294 6 9.00098 6.67157 9.00098 7.5C9.00098 8.32843 8.3294 9 7.50098 9ZM6.50098 10H8.50098V17.5H6.50098V10ZM12.001 10.4295C12.5854 9.86534 13.2665 9.5 14.001 9.5C16.072 9.5 17.501 11.1789 17.501 13.25V17.5H15.501V13.25C15.501 12.2835 14.7175 11.5 13.751 11.5C12.7845 11.5 12.001 12.2835 12.001 13.25V17.5H10.001V10H12.001V10.4295Z"></path></svg>
+</a></li>
+
+<li class = 'icon'><a href = 'https://bsky.app/profile/martinfowler.com' title = 'BlueSky'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11.3884C11.0942 9.62673 8.62833 6.34423 6.335 4.7259C4.13833 3.17506 3.30083 3.4434 2.75167 3.69256C2.11583 3.9784 2 4.95506 2 5.52839C2 6.10339 2.315 10.2367 2.52 10.9276C3.19917 13.2076 5.61417 13.9776 7.83917 13.7309C4.57917 14.2142 1.68333 15.4017 5.48083 19.6292C9.65833 23.9542 11.2058 18.7017 12 16.0392C12.7942 18.7017 13.7083 23.7651 18.4442 19.6292C22 16.0392 19.4208 14.2142 16.1608 13.7309C18.3858 13.9784 20.8008 13.2076 21.48 10.9276C21.685 10.2376 22 6.10256 22 5.52923C22 4.95423 21.8842 3.97839 21.2483 3.6909C20.6992 3.44256 19.8617 3.17423 17.665 4.72423C15.3717 6.34506 12.9058 9.62756 12 11.3884Z"></path></svg></a></li>
+</ul>
+</nav>
+</header>
+<nav id = 'top-navmenu'>
+<nav class = 'navmenu'>
+<div class = 'nav-head'>  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'closediv'>
+<span class = 'close' title = 'close'></span>
+</div>
+</div>
+
+<div class = 'nav-body'>
+<div class = 'topics'>
+<h2>Topics</h2>
+
+<p><a href = '/architecture'>Architecture</a></p>
+
+<p><a href = 'https://refactoring.com'>Refactoring</a></p>
+
+<p><a href = '/agile.html'>Agile</a></p>
+
+<p><a href = '/delivery.html'>Delivery</a></p>
+
+<p><a href = '/microservices'>Microservices</a></p>
+
+<p><a href = '/data'>Data</a></p>
+
+<p><a href = '/testing'>Testing</a></p>
+
+<p><a href = '/dsl.html'>DSL</a></p>
+</div>
+
+<div class = 'about'>
+<h2>about me</h2>
+
+<p><a href = '/aboutMe.html'>About</a></p>
+
+<p><a href = '/books'>Books</a></p>
+
+<p><a href = '/faq.html'>FAQ</a></p>
+</div>
+
+<div class = 'content'>
+<h2>content</h2>
+
+<p><a href = '/videos.html'>Videos</a></p>
+
+<p><a href = '/tags'>Content Index</a></p>
+
+<p><a href = '/fragments'>Fragments</a></p>
+
+<p><a href = '/boardgames'>Board Games</a></p>
+
+<p><a href = '/photos'>Photography</a></p>
+</div>
+
+<div class = 'tw'>
+<h2>Thoughtworks</h2>
+
+<p><a href = 'https://thoughtworks.com'>Home</a></p>
+
+<p><a href = 'https://thoughtworks.com/insights'>Insights</a></p>
+
+<p><a href = 'https://thoughtworks.com/careers'>Careers</a></p>
+
+<p><a href = 'https://thoughtworks.com/radar'>Radar</a></p>
+
+<p><a href = 'https://www.thoughtworks.com/engineering'>Engineering</a></p>
+</div>
+
+<div class = 'feeds'>
+<h2>follow</h2>
+
+<p><a href = '/feed.atom'>RSS</a></p>
+
+<p><a href = 'https://toot.thoughtworks.com/@mfowler'>Mastodon</a></p>
+
+<p><a href = 'https://www.linkedin.com/in/martin-fowler-com/'>LinkedIn</a></p>
+
+<p><a href = 'https://bsky.app/profile/martinfowler.com'>Bluesky</a></p>
+
+<p><a href = 'https://www.twitter.com/martinfowler'>X</a></p>
+
+<p><a href = 'https://boardgamegeek.com/blog/13064/martins-7th-decade'>BGG</a></p>
+</div>
+</div>
+</nav>
+</nav>
+
+<nav id = 'toc-dropdown'>
+<button class = 'dropdown-button'>
+<h2>Table of Contents</h2>
+</button>
+
+<div class = 'hidden' id = 'dropdownLinks'>
+<ul>
+<li><a href = '#top'>Top</a></li>
+
+<li><a href = '#EventNotification'>Event Notification</a></li>
+
+<li><a href = '#Event-carriedStateTransfer'>Event-Carried State Transfer</a></li>
+
+<li><a href = '#Event-sourcing'>Event-Sourcing</a></li>
+
+<li><a href = '#Cqrs'>CQRS</a></li>
+
+<li><a href = '#MakingSenseOfThesePatterns'>Making sense of these patterns</a></li>
+</ul>
+</div>
+</nav>
+
+<main>
+<h1>What do you mean by &#x201C;Event-Driven&#x201D;?</h1>
+
+<div class = 'short-front'>
+<div class = 'author-list'>
+<div class = 'author'>
+<div class = 'photo'><a href = '/'><img alt = 'Photo of Martin Fowler' src = '/mf.jpg' width = '80'></img></a></div>
+
+<address class = 'name'><a href = '/' rel = 'author'>Martin Fowler</a></address>
+</div>
+</div>
+
+<p class = 'date'>07 February 2017</p>
+</div>
+
+<div class = 'tags'>
+<p class = 'tag-link'><a href = /tags/design.html>design</a></p>
+
+<p class = 'tag-link'><a href = /tags/event%20architectures.html>event architectures</a></p>
+</div>
+
+<div class = 'paperBody shallow'>
+<p>Towards the end of last year I attended a workshop with my colleagues in
+    Thoughtworks to discuss the nature of &#x201C;event-driven&#x201D; applications. Over the last few
+    years we've been building lots of systems that make a lot of use of events, and
+    they've been often praised, and often damned. Our North American office organized a
+    summit, and Thoughtworks senior developers from all over the world showed up to share
+    ideas.</p>
+
+<p>The biggest outcome of the summit was recognizing that when people talk about
+    &#x201C;events&#x201D;, they actually mean some quite different things. So we spent a lot of time
+    trying to tease out what some useful patterns might be. This note is a brief summary
+    of the main ones we identified. </p>
+
+<section id = 'EventNotification'>
+<h2>Event Notification</h2>
+
+<p>This happens when a system sends event messages to notify other systems of a
+      change in its domain. A key element of event notification is that the source system
+      doesn't really care much about the response. Often it doesn't expect any answer at
+      all, or if there is a response that the source does care about, it's indirect. There
+      would be a marked separation between the logic flow that sends the event and any
+      logic flow that responds to some reaction to that event.</p>
+
+<aside class = 'sidebar'>
+<p><a href = '/videos.html#many-meanings-event'><img src = '/img/video/mf-gotochi-2017.jpg'></img></a></p>
+
+<p>I spoke about this topic in more depth in my <a href = '/videos.html#many-meanings-event'>opening keynote at goto Chicago</a> in
+        April 2017.</p>
+</aside>
+
+<p>Event notification is nice because it implies a low level of coupling, and is
+      pretty simple to set up. It can become problematic, however, if there really is a
+      logical flow that runs over various event notifications. The problem is that it can
+      be hard to see such a flow as it's not explicit in any program text. Often the only
+      way to figure out this flow is from monitoring a live system. This can make it hard
+      to debug and modify such a flow. The danger is that it's very easy to make nicely
+      decoupled systems with event notification, without realizing that you're losing
+      sight of that larger-scale flow, and thus set yourself up for trouble in future
+      years. The pattern is still very useful, but you have to be careful of the trap.</p>
+
+<p>A simple example of this trap is when an event is used as a passive-aggressive
+      command. This happens when the source system expects the recipient to carry out an
+      action, and ought to use a command message to show that intention, but styles the
+      message as an event instead.</p>
+
+<p>An event need not carry much data on it, often just some id information and a
+      link back to the sender that can be queried for more information. The receiver knows
+      something has changed, may get some minimal information on the nature of the change,
+      but then issues a request back to the sender to decide what to do next.</p>
+</section>
+
+<section id = 'Event-carriedStateTransfer'>
+<h2>Event-Carried State Transfer</h2>
+
+<p>This pattern shows up when you want to update clients of a system in such a way
+      that they don't need to contact the source system in order to do further work. A
+      customer management system might fire off events whenever a customer changes their
+      details (such as an address) with events that contain details of the data that
+      changed. A recipient can then update it's own copy of customer data with the
+      changes, so that it never needs to talk to the main customer system in order to do
+      its work in the future.</p>
+
+<p>An obvious down-side of this pattern is that there's lots of data schlepped
+      around and lots of copies. But that's less of a problem in an age of abundant
+      storage. What we gain is greater resilience, since the recipient systems can
+      function if the customer system is becomes unavailable. We reduce latency, as
+      there's no remote call required to access customer information. We don't have to
+      worry about load on the customer system to satisfy queries from all the consumer
+      systems. But it does involve more complexity on the receiver, since it has to sort
+      out maintaining all the state, when it's usually easier just to call the sender for
+      more information when needed.</p>
+</section>
+
+<section id = 'Event-sourcing'>
+<h2>Event-Sourcing</h2>
+
+<p>The core idea of <a href = '/eaaDev/EventSourcing.html'>event sourcing</a> is that whenever we
+      make a change to the state of a system, we record that state change as an event, and
+      we can confidently rebuild the system state by reprocessing the events at any time
+      in the future. The event store becomes the principal source of truth, and the system
+      state is purely derived from it. For programmers, the best example of this is a
+      version-control system. The log of all the commits is the event store and the
+      working copy of the source tree is the system state.</p>
+
+<p>Event-sourcing introduces a lot of issues, which I won't go into here, but I do
+      want to highlight some common misconceptions. There's no need for event processing
+      to be asynchronous, consider the case of updating a local git repository - that's
+      entirely a synchronous operation, as is updating a centralized version-control
+      system like subversion. Certainly having all these commits allows you to do all
+      sorts of interesting behaviors, git is the great example, but the core commit is
+      fundamentally a simple action.</p>
+
+<p>Another common mistake is to assume that everyone using an event-sourced system
+      should understand and access the event log to determine useful data. But knowledge
+      of the event log can be limited. I'm writing this in an editor that is
+      ignorant of all the commits in my source tree, it just assumes there is a file on
+      the disk. Much of the processing in an event-sourced system can be based on a useful
+      working copy. Only elements that really need the information in the event log should
+      have to manipulate it. We can have multiple working copies with different schema, if that
+      helps; but usually there should be a clear separation between domain processing and
+      deriving a working copy from the event log. </p>
+
+<p>When working with an event log, it is
+      often useful to build snapshots of the working copy so that you don't have to
+      process all the events from scratch every time you need a working copy. Indeed there
+      is a duality here, we can look at the event log as either a list of changes, or as a
+      list of states. We can derive one from the other. Version-control systems often mix
+      snapshots and deltas in their event log in order to get the best performance. <span class = 'foot-ref' data-footnote='footnote-git-snapshot'>1</span></p>
+
+<div class = 'post-block-footnote footnote-git-snapshot'>
+<p><span class = 'num'>1: </span>
+      I sometimes hear people say that git isn't an example of event sourcing because it
+      stores states of files and trees in <code>.git/objects</code>. But whether a system
+      uses changes or snapshots for its internal storage doesn't affect whether it's event
+      sourced. Git happily will summon up a list of changes for me on demand. And when it
+      compresses data into packfiles, it does use a combination of snapshots and changes,
+      with the mix chosen for performance reasons.
+    </p>
+</div>
+
+<p>Event-sourcing has many interesting benefits, which easily come to mind when
+      thinking of the value of version-control systems. The event log provides a strong
+      audit capability (accounting transactions are an event source for account balances).
+      We can recreate historic states by replaying the event log up to a point. We can
+      explore alternative histories by injecting hypothetical events when replaying. Event
+      sourcing make it plausible to have non-durable working copies, such as a <a href = '/bliki/MemoryImage.html'>Memory Image</a>.</p>
+
+<p>Event sourcing does have its problems. Replaying events becomes problematic when
+      results depend on interactions with outside systems. We have to figure out how to
+      deal with changes in the schema of events over time. Many people find the event
+      processing adds a lot of complexity to an application (although I do wonder if
+      that's more due to poor separation between components that derive a working copy and
+      components that do the domain processing).</p>
+</section>
+
+<section id = 'Cqrs'>
+<h2>CQRS</h2>
+
+<p><a href = '/bliki/CQRS.html'>Command Query Responsibility Segregation (CQRS</a>) is the
+      notion of having separate data structures for reading and writing information.
+      Strictly CQRS isn't really about events, since you can use CQRS without any events
+      present in your design. But commonly people do combine CQRS with the earlier
+      patterns here, hence their presence at the summit.</p>
+
+<p>The justification for CQRS is that in complex domains, a single model to handle
+      both reads and writes gets too complicated, and we can simplify by separating the
+      models. This is particularly appealing when you have a difference in access
+      patterns, such as lots of reads and very few writes. But the gain for using CQRS has
+      to be balanced against the additional complexity of having separate models. I find
+      many of my colleagues are deeply wary of using CQRS, finding it often misused.</p>
+</section>
+
+<section id = 'MakingSenseOfThesePatterns'>
+<h2>Making sense of these patterns</h2>
+
+<p>As a sort of software botanist, keen to collect samples, I find this a tricky
+      terrain. The core problem is confusing the different patterns. On one project the
+      capable and experienced project manager told me that event sourcing had been a
+      disaster - any change took twice the work to update both the read and write models.
+      Just in that phrase I can detect a potential confusion between event-sourcing and
+      CQRS - so how can I figure out which was culprit? The tech lead on the project
+      claimed the main problem was lots of asynchronous communications, certainly a known
+      complexity-booster, but not one that's a necessary part of either event-sourcing or
+      CQRS. Furthermore we have to beware that all these patterns are good in the right
+      place and bad when put on the wrong terrain. But it's hard to figure out what the
+      right terrain is when we conflate the patterns.</p>
+
+<p>I'd love to write some definitive treatise that sorts all this confusion out, and
+      gives solid guidelines on how to do each pattern well, and when it should be used.
+      Sadly I don't have the time to do it. I write this note in the hope it will be
+      useful, but am quite aware that it falls well short of what is really needed.</p>
+</section>
+
+<hr class = 'bodySep'></hr>
+</div>
+
+<div class = 'appendix'>
+<section id = 'FurtherReading'>
+<h2>Further Reading</h2>
+
+<p>I prepared a talk on this topic which was the <a href = '/videos.html#many-meanings-event'>keynote at goto
+      Chicago 2017</a>.</p>
+
+<p>Back in 2006, I wrote a bunch of proto-patterns with the thought of making a
+      further volume of my <a href = '/books/eaa.html'>P of EAA book</a>. Sadly, even a decade
+      later, I haven't had time to continue with this work. The stuff I did write then,
+      however, is there to be read. For events I'd start with <a href = '/eaaDev/EventNarrative.html'>Focusing
+      on Events</a>, which summarizes my thinking on using events at the time. Although
+      it is a while ago, I think most of what I wrote then is still valid.</p>
+
+<p>The most influential of these articles is the on <a href = '/eaaDev/EventSourcing.html'>Event
+      Sourcing</a>. It primarily talks about the value of using replay to form historic
+      and alternative states.</p>
+
+<p>The article on <a href = '/eaaDev/EventCollaboration.html'>Event Collaboraton</a> touches on the
+      patterns of Event Notification and  Event-Carried State Transfer, but conflates the
+      patterns (it was only during the workshop that I started thinking of them as separate).</p>
+
+<p>I have a bliki post on <a href = '/bliki/CQRS.html'>CQRS</a>.</p>
+
+<p>There's a lot more material on the web about these topics, so have fun exploring
+      that. I don't have any comments on it here as I haven't spent time looking through
+      it and picking out some recommendations.</p>
+</section>
+
+<div class = 'footnote-list' id = 'footnote-list'>
+<h2>Footnotes</h2>
+
+<div class = 'footnote-list-item' id = 'footnote-git-snapshot'>
+<p><span class = 'num'>1: </span>
+      I sometimes hear people say that git isn't an example of event sourcing because it
+      stores states of files and trees in <code>.git/objects</code>. But whether a system
+      uses changes or snapshots for its internal storage doesn't affect whether it's event
+      sourced. Git happily will summon up a list of changes for me on demand. And when it
+      compresses data into packfiles, it does use a combination of snapshots and changes,
+      with the mix chosen for performance reasons.
+    </p>
+</div>
+</div>
+
+<section id = 'Updates'>
+<h2>Updates</h2>
+
+<p>2017-02-08: Tweaked discussion of use of event log versus application state and
+      added a footnote to clarify role of git and snapshots.</p>
+</section>
+</div>
+</main>
+
+<nav id = 'bottom-navmenu'>
+<nav class = 'navmenu'>
+<div class = 'nav-head'>  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'closediv'>
+<span class = 'close' title = 'close'></span>
+</div>
+</div>
+
+<div class = 'nav-body'>
+<div class = 'topics'>
+<h2>Topics</h2>
+
+<p><a href = '/architecture'>Architecture</a></p>
+
+<p><a href = 'https://refactoring.com'>Refactoring</a></p>
+
+<p><a href = '/agile.html'>Agile</a></p>
+
+<p><a href = '/delivery.html'>Delivery</a></p>
+
+<p><a href = '/microservices'>Microservices</a></p>
+
+<p><a href = '/data'>Data</a></p>
+
+<p><a href = '/testing'>Testing</a></p>
+
+<p><a href = '/dsl.html'>DSL</a></p>
+</div>
+
+<div class = 'about'>
+<h2>about me</h2>
+
+<p><a href = '/aboutMe.html'>About</a></p>
+
+<p><a href = '/books'>Books</a></p>
+
+<p><a href = '/faq.html'>FAQ</a></p>
+</div>
+
+<div class = 'content'>
+<h2>content</h2>
+
+<p><a href = '/videos.html'>Videos</a></p>
+
+<p><a href = '/tags'>Content Index</a></p>
+
+<p><a href = '/fragments'>Fragments</a></p>
+
+<p><a href = '/boardgames'>Board Games</a></p>
+
+<p><a href = '/photos'>Photography</a></p>
+</div>
+
+<div class = 'tw'>
+<h2>Thoughtworks</h2>
+
+<p><a href = 'https://thoughtworks.com'>Home</a></p>
+
+<p><a href = 'https://thoughtworks.com/insights'>Insights</a></p>
+
+<p><a href = 'https://thoughtworks.com/careers'>Careers</a></p>
+
+<p><a href = 'https://thoughtworks.com/radar'>Radar</a></p>
+
+<p><a href = 'https://www.thoughtworks.com/engineering'>Engineering</a></p>
+</div>
+
+<div class = 'feeds'>
+<h2>follow</h2>
+
+<p><a href = '/feed.atom'>RSS</a></p>
+
+<p><a href = 'https://toot.thoughtworks.com/@mfowler'>Mastodon</a></p>
+
+<p><a href = 'https://www.linkedin.com/in/martin-fowler-com/'>LinkedIn</a></p>
+
+<p><a href = 'https://bsky.app/profile/martinfowler.com'>Bluesky</a></p>
+
+<p><a href = 'https://www.twitter.com/martinfowler'>X</a></p>
+
+<p><a href = 'https://boardgamegeek.com/blog/13064/martins-7th-decade'>BGG</a></p>
+</div>
+</div>
+</nav>
+</nav>
+<footer id='page-footer'>
+<div class='tw-logo'>
+<a href='https://www.thoughtworks.com/engineering'>
+<img src='/thoughtworks_white.png'>
+</a>
+</div>
+<div class='menu-button'>
+<div class='icon-bars navmenu-button'></div>
+</div>
+<div class='copyright'>
+<p>© Martin Fowler | <a href="/aboutMe.html#disclosures">Disclosures</a></p>
+</div>
+</footer>
+
+<script src = '/jquery-1.11.3.min.js' type = 'text/javascript'></script>
+
+<script src = '/mfcom.js' type = 'text/javascript'></script>
+</body>
+</html>

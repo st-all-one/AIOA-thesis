@@ -1,0 +1,55 @@
+# AIOA — Arquitetura Local-First para Agentes e Produtos Universais
+
+> Fonte canônica: `tese/`. Este arquivo é índice, não verdade. A tese assenta em dois pilares co-iguais: otimizar o resultado gerado pelo agente e construir produto universal por construção; segurança é a condição de ambos.
+> Corpus expandido: [llms-full.txt](llms-full.txt). Não usar `draft/`: o que está em `tese/` é a forma final.
+
+## Núcleo normativo
+
+- [README — mapa canônico e propriedades observáveis](tese/README.md): índice dos 27 documentos e critério de estado final.
+- [00 — Resumo executivo](tese/00-resumo-executivo.md): definição operacional de ótimo, dois pilares, sete propriedades, orçamentos e critério de pronto.
+- [01 — Tese](tese/01-tese.md): tokens por decisão correta, três custos, teste do agente sem memória e paralelismo por módulo.
+- [02 — Princípios de forma](tese/02-principios.md): doze princípios, classes A/B/C e conversão sinal → gate → erro → medição.
+- [03 — Modelo de módulo](tese/03-modelo-de-modulo.md): um dono, um token, uma fronteira; papéis obrigatórios, layout plano, matriz de dependências, orçamento de costuras e propriedade de dados.
+- [04 — Contrato e CLI](tese/04-contrato-e-cli.md): `MODULE.md`, `repo`, envelope, exits, golden, sidecar e os 14 gates de base.
+- [05 — Ciclo de decisão](tese/05-ciclo-de-decisao.md): estados do ciclo, três perguntas por decisão, ADR ligada ao diff e receitas.
+- [06 — Universalidade](tese/06-universalidade.md): quatro camadas, invariância semântica, equivalência de meios, `SemanticNode` e projeção-base `semantic`.
+- [07 — Invariante de confiança](tese/07-confianca.md): linguagem como dado, efeito declarado, proveniência verificável, autenticação utilizável e `secrets.absent`.
+
+## Implementação e operação
+
+- [08 — Comparação detalhada](tese/08-comparacao.md): vereditos `incorpora|condiciona|rejeita` com gatilho, custo, mecanismo e contraexemplo.
+- [09 — Padrões criacionais](tese/09-padroes-criacionais.md): builder possuído pelo composition root, fábrica + root e criação com dono.
+- [10 — Padrões estruturais](tese/10-padroes-estruturais.md): composite de dados imutável, contratos e registro de projeções.
+- [11 — Padrões comportamentais](tese/11-padroes-comportamentais.md): comando, evento, política e percurso exaustivo.
+- [12 — Construção como AST](tese/12-construcao-como-ast.md): uma verdade estruturada, várias projeções, selo e replay.
+- [13 — Despacho por dado](tese/13-despacho-por-dado.md): registro de funções, fail-loud e eventos declarados.
+- [14 — Implementação](tese/14-implementacao.md): erro estruturado, portas, dados exatos, golden, sidecar e verificação.
+- [15 — Medição](tese/15-medicao.md): o que medir, anti-métricas e resultados executados.
+- [16 — Adoção e limites](tese/16-adocao-e-limites.md): fases L0–L4, decisões condicionais e limites honestos.
+- [17 — Glossário](tese/17-glossario.md): vocabulário canônico da tese.
+
+## Catálogos e aprofundamento
+
+- [18 — Decisões registradas](tese/18-decisoes-registradas.md): inventário D01–D18 com gatilho, alternativa, custo e comando de prova.
+- [19 — Catálogo de gates](tese/19-catalogo-de-gates.md): matriz fechada dos 14 gates de base e condicionais.
+- [20 — CLI e operação](tese/20-cli-e-operacao.md): matriz verbo × entrada × saída × erro × exit × estado em disco.
+- [21 — Medição do agente](tese/21-medicao-do-agente.md): instrumento de tokens por decisão correta e sinais componentes.
+- [22 — Universalidade em produto](tese/22-universalidade-em-produto.md): contrato de interface, ônus da adaptação e amostragem com pessoas.
+- [23 — Segurança operacional](tese/23-seguranca-operacional.md): ameaça, efeito, autenticação, detecção e plano adversarial.
+- [24 — Memória e handoff](tese/24-memoria-e-handoff.md): memória condicional, proposta→aceite e retomada byte-estável.
+- [25 — Limites e verificação humana](tese/25-limites-e-verificacao-humana.md): o que a tese não prova e como o achado volta ao diff.
+- [26 — Catálogo histórico](tese/26-catalogo-historico.md): INV-01…INV-64 como rastreabilidade, sem efeito em `verify`.
+
+## Contrato executável dos exemplos
+
+- [00 — Contrato dos exemplos oficiais](tese/00-contrato-exemplos.md): linguagens, forma dos sistemas, `run.sh`, gates, medição e regras de conteúdo.
+- [Exemplos oficiais](tese/exemplos/README.md): 6 comparativos, 3 sistemas completos, 5 linguagens e 15 implementações executáveis.
+- [Verificador](tese/exemplos/verificar.sh): sinais reais dos 15 gates nas implementações.
+- [Agregador de medição](tese/exemplos/medir.sh): executa `measure`, valida e grava `medicoes.jsonl`.
+- [Medições](tese/exemplos/medicoes.jsonl): resultados brutos de execução real.
+- [Validador da tese](tese/validar.sh): checa documentos, links, golden, sidecars e consistência normativa.
+
+## Artefatos operacionais derivados
+
+- [AGENTS.md](AGENTS.md): instruções operacionais para agentes que implementam a tese.
+- [SKILL.md](SKILL.md): sequência densa de implementação de um sistema sob a tese.
